@@ -5,9 +5,9 @@ SQL Server 2025 學習筆記
 ## Contents
 
 ### 01. SQL (Structured Query Language)
-- [資料型態](#data-types資料型態)
-- 資料庫完整性限制
-- 基本SQL語法及常用函式
+- [資料型態](#資料型態-data-types)
+- [資料庫完整性限制](資料庫完整性限制-database-integrity-constraints)
+- [基本SQL語法及常用函式](基本SQL語法及常用函式)
 
 ### 02. T-SQL
 - 變數
@@ -21,9 +21,7 @@ SQL Server 2025 學習筆記
 
 
 
-### Data Types（資料型態）
-
-SQL 資料型態用來定義欄位或變數可以儲存的資料種類。
+### 資料型態 (Data Types)
 
 ## 1. 數值型態 (Numeric)
 
