@@ -1,0 +1,69 @@
+# MS SQL Server Notes
+
+## Contents
+
+###DDL（資料定義語言）
+###DML（資料操作語言）
+###DCL（資料控制語言）
+
+- [DDL（資料定義語言）](#ddl-data-definition-language)
+- [DML（資料操作語言）](#dml-data-manipulation-language)
+- [DCL（資料控制語言）](#dcl-data-control-language)
+
+
+## DDL (Data Definition Language)
+
+### CREATE
+
+建立資料庫或資料庫物件。
+
+```sql
+-- 建立資料庫
+CREATE DATABASE DatabaseName;
+
+-- 建立資料表
+CREATE TABLE TableName (
+    Column1 INT,
+    Column2 VARCHAR(50)
+);
+```
+
+
+### ALTER
+
+修改既有資料庫物件的結構。
+
+```sql
+-- 新增欄位
+ALTER TABLE TableName
+ADD ColumnName INT;
+
+-- 修改欄位資料型態
+ALTER TABLE TableName
+ALTER COLUMN ColumnName VARCHAR(100);
+
+-- 刪除欄位
+ALTER TABLE TableName
+DROP COLUMN ColumnName;
+```
+
+
+### DROP
+
+刪除資料庫或資料庫物件，包含其結構及所包含的資料。
+
+```sql
+-- 刪除資料庫
+DROP DATABASE DatabaseName;
+
+-- 刪除資料表
+DROP TABLE TableName;
+```
+
+
+## Notes
+
+- `CREATE`：建立資料庫物件。
+- `ALTER`：修改資料庫物件結構。
+- `DROP`：刪除資料庫物件及其結構。
+- `DROP TABLE` 與 `DELETE`：前者會刪除整個資料表，後者只刪除資料紀錄。
