@@ -2,16 +2,19 @@
 
 ## Contents
 
-###[DDL（資料定義語言）](#ddl-data-definition-language)
-###[DML（資料操作語言）](#dml-data-manipulation-language)
-###[DCL（資料控制語言）](#dcl-data-control-language)
-###[DQL（資料查詢語言）](#dql-data-query-language)
+- [DDL（資料定義語言）](#ddl-data-definition-language)
+- [DML（資料操作語言）](#dml-data-manipulation-language)
+- [DCL（資料控制語言）](#dcl-data-control-language)
+- [DQL（資料查詢語言）](#dql-data-query-language)
 
-
+---
 
 ## DDL (Data Definition Language)
+- [CREATE](#CREATE-新增)
+- [ALTER](#ALTER-修改)
+- [DROP](#DROP-刪除)
 
-### CREATE
+### CREATE（新增）
 
 建立資料庫或資料庫物件。
 
@@ -27,7 +30,7 @@ CREATE TABLE TableName (
 ```
 
 
-### ALTER
+### ALTER（修改）
 
 修改既有資料庫物件的結構。
 
@@ -46,7 +49,7 @@ DROP COLUMN ColumnName;
 ```
 
 
-### DROP
+### DROP（刪除）
 
 刪除資料庫或資料庫物件，包含其結構及所包含的資料。
 
@@ -66,10 +69,15 @@ DROP TABLE TableName;
 - `DROP`：刪除資料庫物件及其結構。
 - `DROP TABLE` 與 `DELETE`：前者會刪除整個資料表，後者只刪除資料紀錄。
 
+---
 
 ## DML (Data Manipulation Language)
 
----
+- [INSERT](#INSERT-新增)
+- [UPDATE](#UPDATE-修改)
+- [DELETE](#DELETE-刪除)
+- [SELECT](#SELECT-查詢)
+- [MERGE](#MERGE-合併)
 
 
 ### INSERT（新增）
@@ -163,6 +171,64 @@ WHEN NOT MATCHED BY TARGET THEN
 - `UPDATE`、`DELETE` 若省略 `WHERE`，會影響所有資料紀錄。
 - `JOIN` 是資料表連接的查詢語法，不等同於 `MERGE`。
 
+---
 
 ## DDL (Data ControlLanguage)
+
+- [GRANT](#grant-授予權限)
+- [REVOKE](#revoke-撤銷權限)
+- [DENY](#deny-拒絕權限)
+
+
+### GRANT（授予權限）
+
+授予使用者或資料庫主體特定權限。
+
+```sql
+-- 授予查詢權限
+GRANT SELECT
+ON OBJECT::TableName
+TO UserName;
+
+-- 授予多種權限
+GRANT SELECT, INSERT, UPDATE
+ON OBJECT::TableName
+TO UserName;
+```
+
+
+### REVOKE（撤銷權限）
+
+撤銷先前透過 `GRANT` 或 `DENY` 設定的權限。
+
+```sql
+-- 撤銷查詢權限
+REVOKE SELECT
+ON OBJECT::TableName
+FROM UserName;
+```
+
+
+### DENY（拒絕權限）
+
+明確拒絕使用者或資料庫主體的特定權限。
+
+```sql
+-- 拒絕查詢權限
+DENY SELECT
+ON OBJECT::TableName
+TO UserName;
+```
+
+
+## Notes（注意事項）
+
+- `GRANT`：授予權限。
+- `REVOKE`：撤銷權限設定，不等同於明確拒絕權限。
+- `DENY`：明確拒絕權限，通常優先於透過其他方式取得的 `GRANT` 權限。
+- 權限可套用於不同層級的安全性物件，例如資料庫、資料表及資料庫結構描述（Schema）。
+- `GRANT`、`REVOKE`、`DENY` 的適用主體與權限範圍，依 SQL Server 的安全性設定而定。
+
+---
+
 ## DQL (Data Query Language)
