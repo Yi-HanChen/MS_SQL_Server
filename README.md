@@ -6,8 +6,8 @@ SQL Server 2025 學習筆記
 
 ### 01. SQL (Structured Query Language)
 - [資料型態](#資料型態-data-types)
-- [資料庫完整性限制](資料庫完整性限制-database-integrity-constraints)
-- [基本SQL語法及常用函式](基本SQL語法及常用函式)
+- [資料庫完整性限制](#資料庫完整性限制-database-integrity-constraints)
+- [基本SQL語法及常用函式](#基本SQL語法及常用函式)
 
 ### 02. T-SQL
 - 變數
@@ -21,7 +21,7 @@ SQL Server 2025 學習筆記
 
 
 
-### 資料型態 (Data Types)
+# 資料型態 (Data Types)
 
 ## 1. 數值型態 (Numeric)
 
@@ -37,6 +37,7 @@ SQL Server 2025 學習筆記
 | `FLOAT` | 近似浮點數 |
 | `REAL` | 近似浮點數，精度較低 |
 
+
 ## 2. 字元型態 (Character)
 
 | 資料型態 | 說明 |
@@ -48,6 +49,7 @@ SQL Server 2025 學習筆記
 | `NVARCHAR(n)` | 可變長度 Unicode 字串 |
 | `NVARCHAR(MAX)` | 可變長度大型 Unicode 字串 |
 
+
 ## 3. 日期與時間型態 (Dateime）
 
 | 資料型態 | 說明 |
@@ -58,6 +60,7 @@ SQL Server 2025 學習筆記
 | `DATETIME` | 日期與時間 |
 | `DATETIME2` | 日期與時間，較高精度 |
 | `DATETIMEOFFSET` | 包含時區偏移量的日期與時間 |
+
 
 ## 4. 其他型態
 
@@ -71,6 +74,7 @@ SQL Server 2025 學習筆記
 | `JSON` | JSON 資料型態（SQL Server 2025 新增） |
 | `SQL_VARIANT` | 可儲存多種 SQL Server 資料型態的值 |
 
+
 ## 5. Important Notes（重要觀念）
 
 - `CHAR` 與 `VARCHAR`：固定長度與可變長度。
@@ -80,6 +84,8 @@ SQL Server 2025 學習筆記
   - `s`（Scale）：小數位數。
 - `FLOAT` 與 `REAL`：近似數值，不適合需要精確小數運算的情境。
 - `DATETIME2`：通常比舊式 `DATETIME` 更適合新設計。
+
+
 
 # 資料庫完整性限制 (Database Integrity Constraints)
 
@@ -100,7 +106,11 @@ SQL Server 2025 學習筆記
   - `DEFAULT`：設定預設值
   - `UNIQUE`：確保資料不重複
 
+
+
 # 基本SQL語法及常用函式
+- Basic-SQL-Statements.md
+
 
 ## Reference（參考資料）
 
