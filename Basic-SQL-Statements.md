@@ -10,9 +10,9 @@
 ---
 
 ## DDL (Data Definition Language)
-- [CREATE](#CREATE-新增)
-- [ALTER](#ALTER-修改)
-- [DROP](#DROP-刪除)
+- [CREATE](#CREATE新增)
+- [ALTER](#ALTER修改)
+- [DROP](#DROP刪除)
 
 ### CREATE（新增）
 
@@ -73,11 +73,11 @@ DROP TABLE TableName;
 
 ## DML (Data Manipulation Language)
 
-- [INSERT](#INSERT-新增)
-- [UPDATE](#UPDATE-修改)
-- [DELETE](#DELETE-刪除)
-- [SELECT](#SELECT-查詢)
-- [MERGE](#MERGE-合併)
+- [INSERT](#INSERT新增)
+- [UPDATE](#UPDATE修改)
+- [DELETE](#DELETE刪除)
+- [SELECT](#SELECT查詢)
+- [MERGE](#MERGE合併)
 
 
 ### INSERT（新增）
@@ -175,9 +175,9 @@ WHEN NOT MATCHED BY TARGET THEN
 
 ## DDL (Data ControlLanguage)
 
-- [GRANT](#grant-授予權限)
-- [REVOKE](#revoke-撤銷權限)
-- [DENY](#deny-拒絕權限)
+- [GRANT](#grant授予權限)
+- [REVOKE](#revoke撤銷權限)
+- [DENY](#deny拒絕權限)
 
 
 ### GRANT（授予權限）
