@@ -19,50 +19,99 @@ SQL Server 2025 學習筆記
 - Microsoft SQL Server 2025
 - 常用操作
 
-
+<br>
 
 # 資料型態 (Data Types)
 
-## 1. 數值型態 (Numeric)
+## 1. 布林值 (bit)
 
-| 資料型態 | 說明 |
+- 布林值只能儲存 0、1 或 NULL 三種狀態
+  
+- SQL Server 會對 bit 欄位的儲存做最佳化：
+  - 資料表的 bit 欄位數小於等於 8 時，用 1 Byte的空間儲存
+  - 資料表的 bit 欄位數介於 8 ~ 16 時，用 2 Bytes的空間儲存，以此類推
+
+<br>
+
+## 2. 整數型態
+
+| 資料型態 | 儲存體大小 | 範圍 |
+|---|---|---|
+| `TINYINT` | 1 Byte | 0～255 的整數 |
+| `SMALLINT` | 2 Bytes | -32768 ~ 32767 |
+| `INT` | 4 Bytes | -2147483648 ~ 2147483647 |
+| `BIGINT` | 8 Bytes | -2⁶³ ~ 2⁶³-1 |
+
+<br>
+
+## 2. 精確數值資料
+- `DECIMAL(p,s)` 和 `NUMERIC(p,s)` 功能相同，具有固定有效位數與小數位數
+
+- `p`（Precision）：有效位數，為 1 ~ 38 之間的值，預設為 18
+- `s`（Scale）：小數位數，預設為 0
+
+<br>
+
+| 有效位數 | 儲存空間 |
 |---|---|
-| `BIT` | 0、1 或 NULL |
-| `TINYINT` | 0～255 的整數 |
-| `SMALLINT` | 小範圍整數 |
-| `INT` | 整數 |
-| `BIGINT` | 大範圍整數 |
-| `DECIMAL(p,s)` | 精確小數 |
-| `NUMERIC(p,s)` | 等同於 DECIMAL |
-| `FLOAT` | 近似浮點數 |
-| `REAL` | 近似浮點數，精度較低 |
+| 1 ~ 9 | 5 Bytes |
+| 10 ~ 19 | 9 Bytes |
+| 20 ~ 28 | 13 Bytes |
+| 29 ~ 38 | 17 Bytes |
 
+<br>
 
-## 2. 字元型態 (Character)
+## 3. 近似數值資料
 
-| 資料型態 | 說明 |
-|---|---|
-| `CHAR(n)` | 固定長度非 Unicode 字串 |
-| `VARCHAR(n)` | 可變長度非 Unicode 字串 |
-| `VARCHAR(MAX)` | 可變長度大型非 Unicode 字串 |
-| `NCHAR(n)` | 固定長度 Unicode 字串 |
-| `NVARCHAR(n)` | 可變長度 Unicode 字串 |
-| `NVARCHAR(MAX)` | 可變長度大型 Unicode 字串 |
+| 資料型態 | 有效位數 | 儲存空間 |
+|---|---|---|
+| `REAL` | 7 | 4 Bytes |
+| `FLOAT(1~24)` | 7 | 4 Bytes |
+| `FLOAT(25~53)` | 15 | 8 Bytes |
 
+Note: 
+- `FLOAT(24)` 等同於 ISO 的 `REAL`
+- `FLOAT(53)` 等同於 ISO 的 `DOUBLE`
+- 近似值不適合用於精確計算
+- 不建議使用近似值欄位做為主鍵
 
-## 3. 日期與時間型態 (Dateime）
+<br>
 
-| 資料型態 | 說明 |
-|---|---|
-| `DATE` | 日期 |
-| `TIME` | 時間 |
-| `SMALLDATETIME` | 日期與時間，精度為分鐘 |
-| `DATETIME` | 日期與時間 |
-| `DATETIME2` | 日期與時間，較高精度 |
-| `DATETIMEOFFSET` | 包含時區偏移量的日期與時間 |
+## 4. 日期與時間型態
 
+| 資料型態 | 預設格式 | 精確度 | 儲存空間 |
+|---|---|---|---|
+| `DATE` | YYYY-MM-DD | 1 天 | 3 Bytes |
+| `TIME` | hh:mm:ss[.nnnnnnn] | 100ns | 5 Bytes |
+| `SMALLDATETIME` | YYYY-MM-DD hh:mm:ss | 1 m | 4 Bytes |
+| `DATETIME` | YYYY-MM-DD hh:mm:ss.nnn | 3.33 ms | 8 Bytes |
+| `DATETIME2` | YYYY-MM-DD hh:mm:ss[.nnnnnnn] | 100 ns | 6 ~ 8 Bytes |
+| `DATETIMEOFFSET` | YYYY-MM-DD hh:mm:ss[.nnnnnnn] [+/-]hh:mm | 100ns | 10 Bytes |
 
-## 4. 其他型態
+Note:
+- 為方便移植，在新的開發中建議使用符合 SQL 標準的 `DATE` `TIME` `DATETIME2` `DATETIMEOFFSET`
+- `TIME` `DATETIME2` `DATETIMEOFFSET`秒數小數部分有效位數預設為 7
+
+<br>
+
+## 5. 字元型態
+
+| 資料型態 | 說明 | 字串最大長度 | 儲存空間 |
+|---|---|---|---|
+| `CHAR(n)` | 固定長度非 Unicode 字串 | 1 ~ 8000 | n Bytes |
+| `VARCHAR(n)` | 可變長度非 Unicode 字串 | 1 ~ 8000 | n Bytes |
+| `VARCHAR(MAX)` | 可變長度大型非 Unicode 字串 | 約 2 GB | n+2 Bytes |
+| `NCHAR(n)` | 固定長度 Unicode 字串 | 1 ~ 4000 | 2n Bytes |
+| `NVARCHAR(n)` | 可變長度 Unicode 字串 | 1 ~ 4000 | 2n Bytes|
+| `NVARCHAR(MAX)` | 可變長度大型 Unicode 字串 | 約 2 GB | 2n+2 Bytes |
+
+Note: 
+- Unicode 字串前須加上 N
+- 舉例：N'這是一個Unicode字串'
+
+<br>
+
+## 6. 其他型態
 
 | 資料型態 | 說明 |
 |---|---|
@@ -74,18 +123,7 @@ SQL Server 2025 學習筆記
 | `JSON` | JSON 資料型態（SQL Server 2025 新增） |
 | `SQL_VARIANT` | 可儲存多種 SQL Server 資料型態的值 |
 
-
-## 5. Important Notes（重要觀念）
-
-- `CHAR` 與 `VARCHAR`：固定長度與可變長度。
-- `NCHAR` 與 `NVARCHAR`：Unicode 字串，適合儲存中文等多國語言文字。
-- `DECIMAL(p,s)`：
-  - `p`（Precision）：總位數。
-  - `s`（Scale）：小數位數。
-- `FLOAT` 與 `REAL`：近似數值，不適合需要精確小數運算的情境。
-- `DATETIME2`：通常比舊式 `DATETIME` 更適合新設計。
-
-
+<br>
 
 # 資料庫完整性限制 (Database Integrity Constraints)
 
@@ -106,10 +144,10 @@ SQL Server 2025 學習筆記
   - `DEFAULT`：設定預設值
   - `UNIQUE`：確保資料不重複
 
-
+<br>
 
 # 基本SQL語法及常用函式
-- Basic-SQL-Statements.md
+- [Basic-SQL-Statements.md](Basic-SQL-Statements.md)
 
 
 ## Reference（參考資料）
