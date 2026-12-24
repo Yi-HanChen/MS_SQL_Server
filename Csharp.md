@@ -1,6 +1,6 @@
 ### 01. 基本概念介紹
-- 物件導向
-- 存取修飾詞
+- [物件導向](#1-物件導向)
+- [存取修飾詞](#2-存取修飾詞)
 - 
 ### 02.
 
@@ -8,6 +8,24 @@
 
 # 基本概念介紹
 ## 1. 物件導向
+- 封裝 (Encapsulation)
+  - 將多個屬性、方法和其他成員包裝成單一物件
+
+```
+public class Rectangle
+{
+  int Length;
+  int Width;
+}
+```
+
+- 繼承 (Inheritance)
+- 多型 (Polymorphism)
+
+Note:
+- 抽象化 (Abstraction)
+- 動態繫結 (Dynamic Binding)
+
 ## 2. 存取修飾詞
 
 |存取修飾詞|權限範圍|
